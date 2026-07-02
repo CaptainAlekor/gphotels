@@ -6,6 +6,8 @@ import com.alekor.gphotels.service.HotelService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -37,5 +39,10 @@ public class HotelController {
         @RequestParam(required = false) List<String> amenities
     ) {
         return hotelService.searchHotels(name, brand, city, country, amenities);
+    }
+
+    @PostMapping("/hotels")
+    public ShortHotelDto createHotel(@RequestBody HotelDto hotelDto) {
+        return hotelService.createHotel(hotelDto);
     }
 }

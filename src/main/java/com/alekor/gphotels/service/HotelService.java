@@ -2,6 +2,7 @@ package com.alekor.gphotels.service;
 
 import com.alekor.gphotels.dto.HotelDto;
 import com.alekor.gphotels.dto.ShortHotelDto;
+import com.alekor.gphotels.entity.Hotel;
 import com.alekor.gphotels.exception.HotelNotFoundException;
 import com.alekor.gphotels.mapper.HotelMapper;
 import com.alekor.gphotels.repository.HotelRepository;
@@ -30,6 +31,13 @@ public class HotelService {
         return hotelRepository.findById(id)
             .map(hotelMapper::toHotelDto)
             .orElseThrow(() -> new HotelNotFoundException(id));
+    }
+
+    @Transactional
+    public ShortHotelDto createHotel(HotelDto hotelDto) {
+        Hotel hotel = hotelMapper.toEntity(hotelDto);
+        Hotel saved = hotelRepository.save(hotel);
+        return hotelMapper.toShortDto(saved);
     }
 
     @Transactional(readOnly = true)

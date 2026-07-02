@@ -7,12 +7,24 @@ import com.alekor.gphotels.entity.Contacts;
 import com.alekor.gphotels.entity.Hotel;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 @Component
 public class HotelMapper {
-    private static DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
+
+    public Hotel toEntity(HotelDto dto) {
+        Hotel hotel = new Hotel();
+        hotel.setName(dto.name());
+        hotel.setDescription(dto.description());
+        hotel.setBrand(dto.brand());
+        hotel.setAddress(toAddress(dto.address()));
+        hotel.setContacts(toContacts(dto.contacts()));
+        hotel.setArrivalTime(toArrivalTime(dto.arrivalTime()));
+        return hotel;
+    }
 
     public ShortHotelDto toShortDto(Hotel hotel) {
         if (hotel == null) {
@@ -74,5 +86,31 @@ public class HotelMapper {
             address.getPostCode(),
             address.getCountry()
         );
+    }
+
+    private Address toAddress(AddressDto dto) {
+        Address address = new Address();
+        address.setHouseNumber(dto.houseNumber());
+        address.setStreet(dto.street());
+        address.setCity(dto.city());
+        address.setCountry(dto.country());
+        address.setPostCode(dto.postCode());
+        return address;
+    }
+
+    private Contacts toContacts(ContactsDto dto) {
+        Contacts contacts = new Contacts();
+        contacts.setPhone(dto.phone());
+        contacts.setEmail(dto.email());
+        return contacts;
+    }
+
+    private ArrivalTime toArrivalTime(ArrivalTimeDto dto) {
+        ArrivalTime arrivalTime = new ArrivalTime();
+        arrivalTime.setCheckIn(LocalTime.parse(dto.checkIn(), TIME_FORMATTER));
+        if (dto.checkOut() != null) {
+            arrivalTime.setCheckOut(LocalTime.parse(dto.checkOut(), TIME_FORMATTER));
+        }
+        return arrivalTime;
     }
 }
