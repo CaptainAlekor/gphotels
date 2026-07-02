@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="1" author="alekor">
+        <createTable tableName="hotel">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR"/>
+            <column name="brand" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="address_house_number" type="INT"/>
+            <column name="address_street" type="VARCHAR(150)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="address_city" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="address_country" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="address_post_code" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="contacts_phone" type="VARCHAR(30)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="contacts_email" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="arrival_check_in" type="time">
+                <constraints nullable="false"/>
+            </column>
+            <column name="arrival_check_out" type="time"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="alekor">
+        <createTable tableName="hotel_amenity">
+            <column name="hotel_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amenity" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey tableName="hotel_amenity" columnNames="hotel_id,amenity" constraintName="pk_hotel_amenity"/>
+        <addForeignKeyConstraint baseTableName="hotel_amenity" baseColumnNames="hotel_id"
+                                 constraintName="fk_hotel_amenity_hotel"
+                                 referencedTableName="hotel" referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+</databaseChangeLog>
