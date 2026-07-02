@@ -31,4 +31,32 @@ public class HotelService {
             .map(hotelMapper::toHotelDto)
             .orElseThrow(() -> new HotelNotFoundException(id));
     }
+
+    @Transactional(readOnly = true)
+    public List<ShortHotelDto> searchHotels(
+        String name,
+        String brand,
+        String city,
+        String country,
+        List<String> amenities
+    ) {
+        List<String> amenitiesParam = (amenities == null || amenities.isEmpty()) ? null : amenities;
+        long amenitiesCount = (amenitiesParam == null) ? 0L : amenitiesParam.size();
+
+        return hotelRepository.search(
+                blankToNull(name),
+                blankToNull(brand),
+                blankToNull(city),
+                blankToNull(country),
+                amenitiesParam,
+                amenitiesCount
+            )
+            .stream()
+            .map(hotelMapper::toShortDto)
+            .toList();
+    }
+
+    private static String blankToNull(String value) {
+        return (value == null || value.isBlank()) ? null : value;
+    }
 }
