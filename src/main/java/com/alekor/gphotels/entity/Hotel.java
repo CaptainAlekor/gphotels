@@ -9,10 +9,12 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import lombok.Getter;
 
 import java.util.List;
 
 @Entity
+@Getter
 public class Hotel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,7 +23,7 @@ public class Hotel {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
+    @Column
     private String description;
 
     @Column(nullable = false)
@@ -32,6 +34,9 @@ public class Hotel {
 
     @Embedded
     private Contacts contacts;
+
+    @Embedded
+    private ArrivalTime arrivalTime;
 
     @ElementCollection
     @CollectionTable(name = "hotel_amenity", joinColumns = @JoinColumn(name = "hotel_id"))

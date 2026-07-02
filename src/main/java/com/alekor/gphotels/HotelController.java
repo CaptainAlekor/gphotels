@@ -1,0 +1,29 @@
+package com.alekor.gphotels;
+
+import com.alekor.gphotels.dto.HotelDto;
+import com.alekor.gphotels.dto.ShortHotelDto;
+import com.alekor.gphotels.service.HotelService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import java.util.List;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/")
+public class HotelController {
+    private final HotelService hotelService;
+
+    @GetMapping("/hotels")
+    public List<ShortHotelDto> getAllHotels() {
+        return hotelService.getAllHotels();
+    }
+
+    @GetMapping("/hotels/{id}")
+    public HotelDto getHotel(@PathVariable Long id) {
+        return hotelService.getHotel(id);
+    }
+}

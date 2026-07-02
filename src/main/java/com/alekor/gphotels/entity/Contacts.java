@@ -2,8 +2,10 @@ package com.alekor.gphotels.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import lombok.Getter;
 
 @Embeddable
+@Getter
 public class Contacts {
     @Column(name = "contacts_phone", nullable = false)
     private String phone;
