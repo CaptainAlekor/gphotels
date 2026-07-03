@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
@@ -49,5 +50,10 @@ public class HotelController {
     @PostMapping("/hotels/{id}/amenities")
     public ShortHotelDto addAmenities(@PathVariable Long id, @RequestBody List<String> amenities) {
         return hotelService.addAmenities(id, amenities);
+    }
+
+    @GetMapping("/histogram/{param}")
+    public Map<String, Long> getHistogram(@PathVariable String param) {
+        return hotelService.getHistogram(param);
     }
 }

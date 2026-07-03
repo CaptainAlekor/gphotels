@@ -1,9 +1,11 @@
 package com.alekor.gphotels.service;
 
+import com.alekor.gphotels.HistogramParam;
 import com.alekor.gphotels.dto.HotelDto;
 import com.alekor.gphotels.dto.ShortHotelDto;
 import com.alekor.gphotels.entity.Hotel;
 import com.alekor.gphotels.exception.HotelNotFoundException;
+import com.alekor.gphotels.exception.InvalidHistogramParamException;
 import com.alekor.gphotels.mapper.HotelMapper;
 import com.alekor.gphotels.repository.HotelRepository;
 import lombok.RequiredArgsConstructor;
@@ -11,7 +13,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -85,5 +89,30 @@ public class HotelService {
 
     private static String blankToNull(String value) {
         return (value == null || value.isBlank()) ? null : value;
+    }
+
+    @Transactional(readOnly = true)
+    public Map<String, Long> getHistogram(String param) {
+        HistogramParam histogramParam = HistogramParam.fromString(param);
+        if (histogramParam == null) {
+            throw new InvalidHistogramParamException(param);
+        }
+
+        List<Object[]> results;
+        switch (histogramParam) {
+            case BRAND -> results = hotelRepository.countByBrand();
+            case CITY -> results = hotelRepository.countByCity();
+            case COUNTRY -> results = hotelRepository.countByCountry();
+            case AMENITIES -> results = hotelRepository.countByAmenities();
+            default -> throw new InvalidHistogramParamException(param);
+        }
+
+        Map<String, Long> histogram = new LinkedHashMap<>();
+        for (Object[] row : results) {
+            String key = (String) row[0];
+            Long count = (Long) row[1];
+            histogram.put(key, count);
+        }
+        return histogram;
     }
 }
