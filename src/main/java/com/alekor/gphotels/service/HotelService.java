@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -38,6 +39,24 @@ public class HotelService {
         Hotel hotel = hotelMapper.toEntity(hotelDto);
         Hotel saved = hotelRepository.save(hotel);
         return hotelMapper.toShortDto(saved);
+    }
+
+    @Transactional
+    public ShortHotelDto addAmenities(Long id, List<String> amenities) {
+        Hotel hotel = hotelRepository.findById(id)
+            .orElseThrow(() -> new HotelNotFoundException(id));
+
+        if (hotel.getAmenities() == null) {
+            hotel.setAmenities(new ArrayList<>());
+        }
+
+        for (String amenity : amenities) {
+            if (!hotel.getAmenities().contains(amenity)) {
+                hotel.getAmenities().add(amenity);
+            }
+        }
+
+        return hotelMapper.toShortDto(hotel);
     }
 
     @Transactional(readOnly = true)

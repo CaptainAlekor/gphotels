@@ -45,4 +45,9 @@ public class HotelController {
     public ShortHotelDto createHotel(@RequestBody HotelDto hotelDto) {
         return hotelService.createHotel(hotelDto);
     }
+
+    @PostMapping("/hotels/{id}/amenities")
+    public ShortHotelDto addAmenities(@PathVariable Long id, @RequestBody List<String> amenities) {
+        return hotelService.addAmenities(id, amenities);
+    }
 }
