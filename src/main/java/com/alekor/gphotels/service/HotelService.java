@@ -1,6 +1,6 @@
 package com.alekor.gphotels.service;
 
-import com.alekor.gphotels.HistogramParam;
+import com.alekor.gphotels.enums.HistogramParam;
 import com.alekor.gphotels.dto.HotelDto;
 import com.alekor.gphotels.dto.ShortHotelDto;
 import com.alekor.gphotels.entity.Hotel;
@@ -60,7 +60,8 @@ public class HotelService {
             }
         }
 
-        return hotelMapper.toShortDto(hotel);
+        Hotel saved = hotelRepository.save(hotel);
+        return hotelMapper.toShortDto(saved);
     }
 
     @Transactional(readOnly = true)

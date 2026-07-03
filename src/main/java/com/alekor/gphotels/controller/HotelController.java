@@ -1,4 +1,4 @@
-package com.alekor.gphotels;
+package com.alekor.gphotels.controller;
 
 import com.alekor.gphotels.dto.HotelDto;
 import com.alekor.gphotels.dto.ShortHotelDto;

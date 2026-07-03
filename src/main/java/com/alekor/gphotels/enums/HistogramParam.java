@@ -1,4 +1,4 @@
-package com.alekor.gphotels;
+package com.alekor.gphotels.enums;
 
 public enum HistogramParam {
     BRAND,

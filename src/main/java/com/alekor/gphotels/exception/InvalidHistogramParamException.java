@@ -1,6 +1,6 @@
 package com.alekor.gphotels.exception;
 
-import com.alekor.gphotels.HistogramParam;
+import com.alekor.gphotels.enums.HistogramParam;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
